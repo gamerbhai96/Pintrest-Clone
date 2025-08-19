@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+   <script>
+     tailwind.config = {
+       darkMode: 'class'
+     }
+   </script>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+   
+ </head>
+<body class="bg-zinc-100 dark:bg-zinc-900 transition-colors duration-300">
+  <% if(nav === true) { %>
+  <header class="sticky top-0 z-50 w-full bg-white/90 shadow-sm backdrop-blur border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-2">
+      <a href="/feed" class="flex items-center gap-2">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#e60023"/><path d="M12 6.5c-3.1 0-4.8 2.2-4.8 4.1 0 1 .38 1.9 1.2 2.2.13.05.25 0 .29-.14.03-.1.09-.36.12-.47.04-.15.02-.2-.09-.33-.24-.28-.4-.8-.4-1.28 0-1.65 1.25-3.23 3.36-3.23 1.83 0 2.84 1.12 2.84 2.62 0 1.97-.87 3.63-2.16 3.63-.71 0-1.24-.59-1.07-1.31.2-.81.59-1.68.59-2.27 0-.52-.28-.96-.87-.96-.69 0-1.25.71-1.25 1.66 0 .61.21 1.02.21 1.02s-.7 2.97-.83 3.52c-.25 1.06-.04 2.36-.02 2.49.01.07.1.09.14.03.06-.08.8-1.06 1.05-2.04.07-.25.4-1.56.4-1.56.2.38.8.72 1.44.72 1.89 0 3.18-1.72 3.18-4.02C16.5 8.36 14.7 6.5 12 6.5z" fill="#fff"/></svg>
+        <span class="text-2xl font-bold text-[#e60023] tracking-tight">Pinterest</span>
+      </a>
+      <form action="/search" method="GET" class="flex-1 mx-8 max-w-xl">
+        <input type="text" name="q" placeholder="Search" class="w-full px-4 py-2 rounded-full border border-zinc-300 focus:border-[#e60023] focus:outline-none bg-zinc-100 text-zinc-800 placeholder-zinc-400 shadow-sm" />
+      </form>
+      <nav class="flex items-center gap-6">
+        <a href="/feed" class="font-medium text-zinc-700 hover:text-[#e60023] transition">Home</a>
+        <a href="/add" class="font-medium text-zinc-700 hover:text-[#e60023] transition">Create</a>
+        <a href="/profile" class="font-medium text-zinc-700 hover:text-[#e60023] transition">Profile</a>
+        <a href="/logout" class="ml-2 px-4 py-2 bg-[#e60023] text-white rounded-full font-semibold hover:bg-[#ad081b] transition">Logout</a>
+        <button id="theme-toggle" class="ml-4 w-10 h-10 flex items-center justify-center rounded-full border border-zinc-300 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:border-zinc-700 dark:hover:bg-zinc-700 transition" title="Toggle theme">
+          <i id="theme-icon" class="ri-moon-line text-xl text-zinc-700 dark:text-yellow-300"></i>
+        </button>
+      </nav>
+<script>
+// Theme switcher logic
+document.addEventListener('DOMContentLoaded', function() {
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  const root = document.documentElement;
+  // Set initial theme
+  if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    root.classList.add('dark');
+    themeIcon.classList.remove('ri-moon-line');
+    themeIcon.classList.add('ri-sun-line');
+  } else {
+    root.classList.remove('dark');
+    themeIcon.classList.remove('ri-sun-line');
+    themeIcon.classList.add('ri-moon-line');
+  }
+  themeToggle.addEventListener('click', function() {
+    if (root.classList.contains('dark')) {
+      root.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+      themeIcon.classList.remove('ri-sun-line');
+      themeIcon.classList.add('ri-moon-line');
+    } else {
+      root.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+      themeIcon.classList.remove('ri-moon-line');
+      themeIcon.classList.add('ri-sun-line');
+    }
+  });
+});
+</script>
+    </div>
+  </header>
+  <% } %>
+   

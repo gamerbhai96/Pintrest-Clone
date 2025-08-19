@@ -1,0 +1,31 @@
+<% include ./partials/header.ejs %>
+
+<div class="min-h-screen flex items-center justify-center bg-zinc-100">
+    <div class="bg-white rounded-2xl shadow-lg px-8 py-10 w-full max-w-sm flex flex-col items-center">
+      <svg class="w-12 h-12 mb-4" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="12" fill="#e60023" />
+        <path
+          d="M12 6.5c-3.1 0-4.8 2.2-4.8 4.1 0 1 .38 1.9 1.2 2.2.13.05.25 0 .29-.14.03-.1.09-.36.12-.47.04-.15.02-.2-.09-.33-.24-.28-.4-.8-.4-1.28 0-1.65 1.25-3.23 3.36-3.23 1.83 0 2.84 1.12 2.84 2.62 0 1.97-.87 3.63-2.16 3.63-.71 0-1.24-.59-1.07-1.31.2-.81.59-1.68.59-2.27 0-.52-.28-.96-.87-.96-.69 0-1.25.71-1.25 1.66 0 .61.21 1.02.21 1.02s-.7 2.97-.83 3.52c-.25 1.06-.04 2.36-.02 2.49.01.07.1.09.14.03.06-.08.8-1.06 1.05-2.04.07-.25.4-1.56.4-1.56.2.38.8.72 1.44.72 1.89 0 3.18-1.72 3.18-4.02C16.5 8.36 14.7 6.5 12 6.5z"
+          fill="#fff" />
+      </svg>
+      <div class="text-2xl font-bold mb-1 text-[#e60023] tracking-tight">Welcome to Pinterest</div>
+      <div class="text-base text-zinc-600 mb-6 text-center">Find new ideas to try. Log in to continue.</div>
+      <form class="w-full flex flex-col gap-4" action="/register" method="POST">
+        <input
+          class="px-4 py-3 border border-zinc-300 rounded-lg text-base bg-zinc-50 focus:outline-none focus:border-[#e60023] transition"
+          type="text" name="username" placeholder=" Username" required>
+          <input
+          class="px-4 py-3 border border-zinc-300 rounded-lg text-base bg-zinc-50 focus:outline-none focus:border-[#e60023] transition"
+          type="email" name="email" placeholder="Email " required>
+          <input
+          class="px-4 py-3 border border-zinc-300 rounded-lg text-base bg-zinc-50 focus:outline-none focus:border-[#e60023] transition"
+          type="number" name="contact" placeholder="Contact Number"  required>
+        <input
+          class="px-4 py-3 border border-zinc-300 rounded-lg text-base bg-zinc-50 focus:outline-none focus:border-[#e60023] transition"
+          type="password" name="password" placeholder="Password" required>
+        <button class="bg-[#e60023] hover:bg-[#ad081b] text-white font-semibold rounded-lg py-3 text-lg transition"
+          type="submit">Sign Up</button>
+        <div class="mt-6 text-sm text-zinc-500 text-center">
+        Already on Pinterest ? <a href="/" class="text-[#e60023] font-medium hover:underline">Log In</a>
+      </form>
+<% include ./partials/footer.ejs %>

@@ -1,0 +1,68 @@
+
+<% include ./partials/header.ejs %>
+
+<div class="w-full min-h-screen bg-zinc-100 dark:bg-zinc-900 flex flex-col items-center pt-10">
+    <!-- Profile Header -->
+    <div class="w-full max-w-5xl flex flex-col items-center">
+                <div class="relative mb-4">
+                    <div class="w-36 h-36 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden flex items-center justify-center border-4 border-white shadow-lg">
+                        <img class="w-full h-full object-cover" src="/images/uploads/<%= user.profileImage || 'default.png' %>" alt="Profile Image">
+                    </div>
+                    <span id="uploadicon" class="w-9 h-9 absolute bottom-2 right-2 rounded-full flex items-center justify-center bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700 transition">
+                        <i class="ri-pencil-fill text-zinc-800 dark:text-yellow-300 text-lg"></i>
+                    </span>
+                    <form id="uploadform" hidden action="/fileupload" method="POST" enctype="multipart/form-data">
+                        <input type="file" name="image">
+                    </form>
+                </div>
+        <h1 class="text-4xl font-bold  mb-1 text-zinc-500"><%= user.name || user.username %></h1>
+        <h3 class="text-lg text-zinc-500 mb-2">@<%= user.username %></h3>
+        <div class="flex gap-4 mb-4">
+            <a href="/edit" class="px-6 py-2 bg-zinc-900 text-white rounded-full font-semibold text-sm hover:bg-zinc-700 transition">Edit Profile</a>
+            <a href="/add" class="px-7 py-2 rounded-full bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition">Add New Post</a>
+        </div>
+        <div class="flex gap-8 text-zinc-600 text-base mb-8">
+            <span><%= user.posts ? user.posts.length : 0 %> Pins</span>
+            <% if (user.followers) { %><span><%= user.followers.length %> Followers</span><% } %>
+            <% if (user.following) { %><span><%= user.following.length %> Following</span><% } %>
+        </div>
+    </div>
+
+    <!-- Pins Grid -->
+            <div class="w-full max-w-6xl px-4">
+                <h3 class="text-2xl font-semibold mb-6 text-zinc-800 dark:text-white">Your Pins</h3>
+                <div class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-6 [column-fill:_balance]">
+                    <% if (user.posts && user.posts.length > 0) { %>
+                        <% user.posts.forEach(function(post) { %>
+                            <a href="/post/<%= post._id %>" class="mb-6 break-inside-avoid rounded-2xl shadow bg-white dark:bg-zinc-800 hover:shadow-2xl transition overflow-hidden flex flex-col cursor-pointer group">
+                                <div class="w-full aspect-[3/4] bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
+                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="/images/uploads/<%= post.image %>" alt="Pin Image">
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <span class="text-zinc-900 dark:text-white font-semibold text-lg truncate"><%= post.title %></span>
+                                </div>
+                            </a>
+                        <% }); %>
+                    <% } else { %>
+                        <div class="col-span-full text-zinc-400 text-lg text-center">No pins uploaded yet.</div>
+                    <% } %>
+                </div>
+            </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var uploadIcon = document.querySelector('#uploadicon');
+    var uploadInput = document.querySelector('#uploadform input');
+    if (uploadIcon && uploadInput) {
+        uploadIcon.addEventListener('click', function() {
+            uploadInput.click();
+        });
+        uploadInput.addEventListener('change', function() {
+            document.querySelector('#uploadform').submit();
+        });
+    }
+});
+</script>
+
+<% include ./partials/footer.ejs %>

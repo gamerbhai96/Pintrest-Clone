@@ -1,0 +1,33 @@
+<% include ./partials/header.ejs %>
+
+<div class="w-full min-h-screen flex items-center justify-center bg-zinc-100 dark:bg-zinc-900 py-10">
+  <form action="/edit" method="POST" enctype="multipart/form-data" class="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg p-8 w-full max-w-md flex flex-col gap-6">
+    <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-2">Edit Profile</h2>
+    <div class="flex flex-col gap-2">
+      <label class="text-zinc-700 dark:text-zinc-200 font-semibold">Profile Image</label>
+      <input type="file" name="profileImage" class="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-zinc-200 file:text-zinc-700 hover:file:bg-zinc-300" />
+      <% if (user.profileImage) { %>
+        <img src="/images/uploads/<%= user.profileImage %>" alt="Profile Image" class="w-20 h-20 rounded-full mt-2" />
+      <% } %>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label class="text-zinc-700 dark:text-zinc-200 font-semibold">Name</label>
+      <input type="text" name="name" value="<%= user.name || '' %>" class="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-700 text-zinc-900 dark:text-white" />
+    </div>
+    <div class="flex flex-col gap-2">
+      <label class="text-zinc-700 dark:text-zinc-200 font-semibold">Username</label>
+      <input type="text" name="username" value="<%= user.username %>" class="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-700 text-zinc-900 dark:text-white" />
+    </div>
+    <div class="flex flex-col gap-2">
+      <label class="text-zinc-700 dark:text-zinc-200 font-semibold">Email</label>
+      <input type="email" name="email" value="<%= user.email %>" class="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-700 text-zinc-900 dark:text-white" />
+    </div>
+    <div class="flex flex-col gap-2">
+      <label class="text-zinc-700 dark:text-zinc-200 font-semibold">Contact</label>
+      <input type="text" name="contact" value="<%= user.contact || '' %>" class="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-700 text-zinc-900 dark:text-white" />
+    </div>
+    <button type="submit" class="mt-4 bg-[#e60023] hover:bg-[#ad081b] text-white font-semibold rounded-lg py-3 text-lg transition">Save Changes</button>
+  </form>
+</div>
+
+<% include ./partials/footer.ejs %>
